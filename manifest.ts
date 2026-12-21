@@ -38,9 +38,18 @@ export const manifest: Partial<ManifestOptions> = {
   display: 'standalone',
   theme_color: BRAND_COLOR_LM, // Toolbar color
   background_color: BRAND_COLOR_LM, // Splash screen background color
-  icons: iconSizes.map((size) => ({
-    src: `./icons/icon-${size}x${size}.png`,
-    type: 'image/png',
-    sizes: `${size}x${size}`,
-  })),
+  icons: [
+    ...iconSizes.map((size) => ({
+      src: `./icons/icon-${size}x${size}.png`,
+      type: 'image/png',
+      sizes: `${size}x${size}`,
+    })),
+    // Opaque icons for launchers that mask icons. Firefox for Android fills transparent ones with background_color
+    ...['192', '512'].map((size) => ({
+      src: `./icons/maskable-icon-${size}x${size}.png`,
+      type: 'image/png',
+      sizes: `${size}x${size}`,
+      purpose: 'maskable',
+    })),
+  ],
 };
