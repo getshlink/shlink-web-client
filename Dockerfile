@@ -1,4 +1,4 @@
-FROM node:26.14-alpine AS node
+FROM node:26.15-alpine AS node
 COPY . /shlink-web-client
 ARG VERSION="latest"
 ENV VERSION=${VERSION}
